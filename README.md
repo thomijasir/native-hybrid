@@ -1,6 +1,6 @@
 # Hybrid App WebView Boilerplate
 
-![Screenshot](./screenshot.webp)
+![Screenshot](./docs/screenshot.webp)
 
 This project is a boilerplate if you want to create hybrid apps with native and web technology, where we create a bridge between the WebView and native platforms. `android/` is for the Android app and `ios/` is for the iOS app.
 
@@ -14,7 +14,7 @@ To communicate between the web UI and the native device, this boilerplate implem
 
 ## Demo
 
-<video src="./docs/demo-pickup-location.mp4" controls width="100%"></video>
+<video src="https://github.com/thomijasir/native-hybrid/raw/main/docs/demo-pickup-location.mp4" controls width="100%"></video>
 
 ## Architecture
 
