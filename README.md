@@ -1,14 +1,20 @@
 # Hybrid App WebView Boilerplate
 
+![Screenshot](./screenshot.webp)
+
 This project is a boilerplate if you want to create hybrid apps with native and web technology, where we create a bridge between the WebView and native platforms. `android/` is for the Android app and `ios/` is for the iOS app.
 
 The user interface and screen logic are written once in TypeScript with SolidJS and then embedded inside native Android and iOS shells. The goal is to keep the user experience consistent across platforms while still allowing each native app to handle platform-specific capabilities through a JavaScript bridge.
 
 ## Not Another Framework
 
-Unlike PhoneGap, React Native, or Tauri, this project does not rely on a heavy cross-platform framework or abstraction layer. It is a barebones setup that directly leverages the native `WebView` on Android and iOS. 
+Unlike PhoneGap, React Native, or Tauri, this project does not rely on a heavy cross-platform framework or abstraction layer. It is a barebones setup that directly leverages the native `WebView` on Android and iOS.
 
 To communicate between the web UI and the native device, this boilerplate implements its own custom bridge called **URB (Unified Resources Bridge)**. This allows you to build custom native capabilities and retain full control over both the native code and the web code without being locked into a specific framework's ecosystem. For more details on URB, see [docs/URB.md](docs/URB.md).
+
+## Demo
+
+<video src="./docs/demo-pickup-location.mp4" controls width="100%"></video>
 
 ## Architecture
 
