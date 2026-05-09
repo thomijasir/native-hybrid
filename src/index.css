@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+:root {
+  --native-safe-area-top: 0px;
+  --native-safe-area-right: 0px;
+  --native-safe-area-bottom: 0px;
+  --native-safe-area-left: 0px;
+  --safe-area-top: max(
+    var(--native-safe-area-top),
+    env(safe-area-inset-top, 0px),
+    0px
+  );
+  --safe-area-right: max(
+    var(--native-safe-area-right),
+    env(safe-area-inset-right, 0px),
+    0px
+  );
+  --safe-area-bottom: max(
+    var(--native-safe-area-bottom),
+    env(safe-area-inset-bottom, 0px),
+    0px
+  );
+  --safe-area-left: max(
+    var(--native-safe-area-left),
+    env(safe-area-inset-left, 0px),
+    0px
+  );
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body {
+  background: #f5f7fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.native-nav {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: transparent;
+  isolation: isolate;
+  z-index: 2;
+}
+
+.native-nav__screen {
+  width: 100%;
+  min-height: 100svh;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: #f5f7fa;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.native-nav__screen--single {
+  position: relative;
+}
+
+.native-nav__screen--stacked {
+  position: absolute;
+  inset: 0;
+}
+
+.native-nav__screen--enter {
+  pointer-events: auto;
+}
+
+.native-nav__screen--exit {
+  pointer-events: none;
+}
+
+.native-nav__snapshot {
+  position: fixed;
+  inset: 0;
+  max-height: none;
+  overflow: hidden;
+}
+
+.native-nav__snapshot--next,
+.native-nav__snapshot--appear,
+.native-nav__snapshot--replace {
+  z-index: 1;
+}
+
+.native-nav__snapshot--back {
+  z-index: 4;
+}
+
+.native-nav__screen--enter.native-nav__screen--next {
+  z-index: 2;
+  animation: native-nav-next-enter 340ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.native-nav__screen--exit.native-nav__screen--next {
+  z-index: 1;
+  animation: native-nav-next-exit 340ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.native-nav__screen--enter.native-nav__screen--back {
+  z-index: 1;
+  animation: native-nav-back-enter 320ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.native-nav__screen--exit.native-nav__screen--back {
+  z-index: 4;
+  animation: native-nav-back-exit 320ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.native-nav__screen--enter.native-nav__screen--appear,
+.native-nav__screen--enter.native-nav__screen--replace {
+  z-index: 2;
+  animation: native-nav-appear 220ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.native-nav__screen--exit.native-nav__screen--appear,
+.native-nav__screen--exit.native-nav__screen--replace {
+  z-index: 1;
+  animation: native-nav-fade-exit 180ms ease-out both;
+}
+
+@keyframes native-nav-next-enter {
+  from {
+    transform: translate3d(100%, 0, 0);
+    box-shadow: -16px 0 28px rgb(15 23 42 / 0.18);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+    box-shadow: -4px 0 12px rgb(15 23 42 / 0);
+  }
+}
+
+@keyframes native-nav-next-exit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    opacity: 0.97;
+    transform: translate3d(-10%, 0, 0);
+  }
+}
+
+@keyframes native-nav-back-enter {
+  from {
+    opacity: 0.97;
+    transform: translate3d(-10%, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes native-nav-back-exit {
+  from {
+    transform: translate3d(0, 0, 0);
+    box-shadow: -4px 0 12px rgb(15 23 42 / 0);
+  }
+
+  to {
+    transform: translate3d(100%, 0, 0);
+    box-shadow: -16px 0 28px rgb(15 23 42 / 0.18);
+  }
+}
+
+@keyframes native-nav-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes native-nav-fade-exit {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .native-nav__screen {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .native-nav__screen--exit {
+    display: none;
+  }
+}
+
+.safe-area {
+  min-height: 100svh;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  overflow-x: hidden;
+  padding: 0 var(--safe-area-right) var(--safe-area-bottom)
+    var(--safe-area-left);
+}
+
+.safe-area__content {
+  flex: 1;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: calc(100svh - var(--safe-area-bottom));
+  overflow-wrap: anywhere;
+}
+
+input,
+select,
+textarea {
+  font-size: max(16px, 1em);
+}
+
+.safe-area-pt {
+  padding-top: calc(var(--safe-area-top) + 1rem);
+}
